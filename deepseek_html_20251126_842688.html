@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Cell - Integrated Science</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f0f8f0;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(120, 180, 120, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(120, 180, 120, 0.1) 0%, transparent 50%);
+            background-size: 50px 50px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(to right, #1e7a1e, #2E8B57);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+        
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .content-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid #228B22;
+        }
+        
+        .content-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            color: #228B22;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e8f5e8;
+            font-size: 1.8rem;
+        }
+        
+        h3 {
+            color: #2E8B57;
+            margin: 25px 0 15px;
+            font-size: 1.4rem;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+        
+        .cell-types {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .cell-type {
+            flex: 1;
+            background: #f8fff8;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #c8e6c9;
+        }
+        
+        .cell-type h4 {
+            color: #228B22;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 1.3rem;
+        }
+        
+        .kingdoms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .kingdom {
+            background: #f0fff0;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #32CD32;
+        }
+        
+        .kingdom h4 {
+            color: #2E8B57;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .organelles {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .organelle {
+            background: #f0fff0;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #32CD32;
+        }
+        
+        .organelle h4 {
+            color: #2E8B57;
+            margin-bottom: 10px;
+        }
+        
+        .quiz-container {
+            background: #e8f5e8;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+        
+        .quiz-question {
+            margin-bottom: 20px;
+        }
+        
+        .quiz-question p {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #c8e6c9;
+            border-radius: 6px;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+        
+        button {
+            background: #228B22;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background 0.3s;
+            margin-right: 10px;
+        }
+        
+        button:hover {
+            background: #1e7a1e;
+        }
+        
+        .result {
+            margin-top: 10px;
+            font-weight: 600;
+            min-height: 24px;
+        }
+        
+        footer {
+            background: linear-gradient(to right, #1a3d1a, #1e7a1e);
+            color: white;
+            padding: 40px 0 30px;
+            margin-top: 50px;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .footer-content {
+            text-align: center;
+        }
+        
+        .teacher-name {
+            font-size: 1.3rem;
+            margin: 15px 0 30px;
+            font-weight: 600;
+        }
+        
+        .school-name {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .nav-tab {
+            padding: 12px 25px;
+            background: white;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border: 2px solid #228B22;
+            color: #228B22;
+        }
+        
+        .nav-tab:hover, .nav-tab.active {
+            background: #228B22;
+            color: white;
+        }
+        
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #228B22;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            z-index: 100;
+            font-size: 1.2rem;
+        }
+        
+        .back-to-top:hover {
+            background: #1e7a1e;
+            transform: translateY(-3px);
+        }
+        
+        /* Team Members Section in Footer */
+        .team-section {
+            margin: 30px 0 20px;
+        }
+        
+        .team-section h3 {
+            color: white;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .team-member {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 12px 10px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .team-member:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-3px);
+        }
+        
+        .team-member p {
+            margin: 0;
+            font-weight: 500;
+            color: white;
+            font-size: 1rem;
+        }
+        
+        /* Video Styles */
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .video-container iframe {
+            width: 100%;
+            height: 450px;
+            border: none;
+            border-radius: 12px;
+        }
+        
+        @media (max-width: 768px) {
+            .cell-types, .organelles, .kingdoms-grid {
+                flex-direction: column;
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-tab {
+                width: 80%;
+                text-align: center;
+            }
+            
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .video-container iframe {
+                height: 300px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .video-container iframe {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>The Cell</h1>
+            <p>Integrated Science - Lesson 6: Unit 1 (1st Secondary, Egypt)</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="nav-tabs">
+            <div class="nav-tab active" data-target="what-is-cell">What is a Cell?</div>
+            <div class="nav-tab" data-target="types-of-cells">Types of Cells</div>
+            <div class="nav-tab" data-target="eukaryotic-kingdoms">Eukaryotic Kingdoms</div>
+            <div class="nav-tab" data-target="cell-structure">Cell Structure</div>
+            <div class="nav-tab" data-target="experiments">Experiments</div>
+            <div class="nav-tab" data-target="the-movie">The Movie</div>
+        </div>
+        
+        <section id="what-is-cell" class="section active">
+            <div class="content-section">
+                <h2>What is a Cell?</h2>
+                <p>The cell is the basic structural and functional unit of all living organisms. It is the smallest unit that can carry out all the processes necessary for life.</p>
+                
+                <h3>Historical Discovery</h3>
+                <p>Robert Hooke coined the term "cell" from the Latin word "cella," meaning small room, after seeing box-like structures in cork. Later, Anton van Leeuwenhoek observed living cells in pond water using a simple microscope.</p>
+            </div>
+        </section>
+        
+        <section id="types-of-cells" class="section">
+            <div class="content-section">
+                <h2>Types of Cells</h2>
+                <p>Living organisms are made up of two fundamental types of cells:</p>
+                
+                <div class="cell-types">
+                    <div class="cell-type">
+                        <h4>Prokaryotic Cells</h4>
+                        <p>Simple cells without a nucleus, found in bacteria. They have a cell membrane, cytoplasm, and genetic material (DNA) in a nucleoid region.</p>
+                    </div>
+                    
+                    <div class="cell-type">
+                        <h4>Eukaryotic Cells</h4>
+                        <p>More complex cells with a true nucleus, found in plants, animals, fungi, and protists. They contain organelles like mitochondria and endoplasmic reticulum.</p>
+                    </div>
+                </div>
+                
+                <p>The lesson highlights the differences between plant and animal cells, such as plant cells having a cell wall and chloroplasts for photosynthesis.</p>
+                
+                <div class="quiz-container">
+                    <h3>Quick Quiz</h3>
+                    <div class="quiz-question">
+                        <p>Which type of cell lacks a true nucleus and membrane-bound organelles?</p>
+                        <input type="text" id="quiz-cell-type" placeholder="Your answer">
+                        <button onclick="checkCellType()">Check Answer</button>
+                        <div id="quiz-result-cell-type" class="result"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="eukaryotic-kingdoms" class="section">
+            <div class="content-section">
+                <h2>Eukaryotic Kingdoms</h2>
+                <p>Eukaryotic organisms are classified into four main kingdoms:</p>
+                
+                <div class="kingdoms-grid">
+                    <div class="kingdom">
+                        <h4>Kingdom Protista</h4>
+                        <p>Mostly unicellular eukaryotic organisms that don't fit into the other kingdoms. Examples include amoeba, paramecium, and algae. They can be autotrophic or heterotrophic.</p>
+                    </div>
+                    
+                    <div class="kingdom">
+                        <h4>Kingdom Fungi</h4>
+                        <p>Eukaryotic organisms that are mostly multicellular (except yeast). They have cell walls made of chitin and obtain nutrients through absorption. Examples include mushrooms, molds, and yeasts.</p>
+                    </div>
+                    
+                    <div class="kingdom">
+                        <h4>Kingdom Plantae</h4>
+                        <p>Multicellular eukaryotic organisms with cell walls made of cellulose. They are autotrophic, performing photosynthesis to produce their own food. Examples include trees, flowers, and grasses.</p>
+                    </div>
+                    
+                    <div class="kingdom">
+                        <h4>Kingdom Animalia</h4>
+                        <p>Multicellular eukaryotic organisms without cell walls. They are heterotrophic, obtaining nutrients by consuming other organisms. Examples include humans, insects, birds, and fish.</p>
+                    </div>
+                </div>
+                
+                <div class="quiz-container">
+                    <h3>Quick Quiz</h3>
+                    <div class="quiz-question">
+                        <p>Which eukaryotic kingdom includes organisms with cell walls made of chitin?</p>
+                        <input type="text" id="quiz-kingdom" placeholder="Your answer">
+                        <button onclick="checkKingdom()">Check Answer</button>
+                        <div id="quiz-result-kingdom" class="result"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="cell-structure" class="section">
+            <div class="content-section">
+                <h2>Cell Structure</h2>
+                <p>Key components of a typical eukaryotic cell include:</p>
+                
+                <div class="organelles">
+                    <div class="organelle">
+                        <h4>Cell Membrane</h4>
+                        <p>A selectively permeable barrier that controls the movement of substances in and out of the cell.</p>
+                    </div>
+                    
+                    <div class="organelle">
+                        <h4>Nucleus</h4>
+                        <p>Contains DNA and controls cell activities.</p>
+                    </div>
+                    
+                    <div class="organelle">
+                        <h4>Cytoplasm</h4>
+                        <p>Jelly-like substance where organelles are suspended.</p>
+                    </div>
+                    
+                    <div class="organelle">
+                        <h4>Mitochondria</h4>
+                        <p>Powerhouses of the cell, responsible for energy production (ATP).</p>
+                    </div>
+                    
+                    <div class="organelle">
+                        <h4>Endoplasmic Reticulum</h4>
+                        <p>Rough ER (with ribosomes) for protein synthesis; Smooth ER for lipid production.</p>
+                    </div>
+                    
+                    <div class="organelle">
+                        <h4>Vacuoles</h4>
+                        <p>Storage organelles, larger in plant cells.</p>
+                    </div>
+                </div>
+                
+                <p>For plant cells, additional structures include the cell wall (provides support) and chloroplasts (for photosynthesis).</p>
+                
+                <div class="quiz-container">
+                    <h3>Quick Quiz</h3>
+                    <div class="quiz-question">
+                        <p>Which organelle is known as the powerhouse of the cell?</p>
+                        <input type="text" id="quiz-organelle" placeholder="Your answer">
+                        <button onclick="checkOrganelle()">Check Answer</button>
+                        <div id="quiz-result-organelle" class="result"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="experiments" class="section">
+            <div class="content-section">
+                <h2>Key Experiments and Activities</h2>
+                <p>As per the Egyptian curriculum, students might observe onion cells under a microscope to see the nucleus and cell wall. This hands-on activity reinforces the concept of cell structure.</p>
+                
+                <h3>Microscopy Activity</h3>
+                <p>Students will prepare slides of plant and animal cells to compare their structures under a microscope.</p>
+                
+                <h3>Discussion Points</h3>
+                <ul>
+                    <li>Why are cells important?</li>
+                    <li>How do cells differ in unicellular vs. multicellular organisms?</li>
+                    <li>What would happen if cells couldn't perform their functions?</li>
+                </ul>
+                
+                <h3>Additional Activities</h3>
+                <p>Prepare a wet mount slide of cheek cells to observe animal cells. Compare with plant cells from leaf epidermis. Discuss how unicellular organisms like amoebae perform all life functions in one cell.</p>
+                
+                <div class="quiz-container">
+                    <h3>Quick Quiz</h3>
+                    <div class="quiz-question">
+                        <p>What type of cells are typically observed when preparing a slide from an onion?</p>
+                        <input type="text" id="quiz-experiment" placeholder="Your answer">
+                        <button onclick="checkExperiment()">Check Answer</button>
+                        <div id="quiz-result-experiment" class="result"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="the-movie" class="section">
+            <div class="content-section">
+                <h2>The Movie</h2>
+                <p>Watch this educational video about cells and their functions:</p>
+                
+                <!-- Vimeo Video Embed -->
+                <div class="video-container">
+                    <iframe src="https://player.vimeo.com/video/1140816341?h=6c6e6e6e6e&title=0&byline=0&portrait=0" 
+                            allow="autoplay; fullscreen; picture-in-picture" 
+                            allowfullscreen>
+                    </iframe>
+                </div>
+                
+                <p style="text-align: center; margin-top: 15px; font-style: italic;">Educational video about cell biology from Vimeo</p>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>This content is based on the official Integrated Science textbook for 1st Secondary in Egypt.</p>
+                <p>Created by Bio Team</p>
+                <p class="teacher-name">Teacher: دعاء شتات</p>
+                
+                <!-- Team Members Section in Footer -->
+                <div class="team-section">
+                    <h3>Bio Team Members</h3>
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <p>Steven Ehab</p>
+                        </div>
+                        <div class="team-member">
+                            <p>Abdallah Ragab</p>
+                        </div>
+                        <div class="team-member">
+                            <p>Mina Sameh</p>
+                        </div>
+                        <div class="team-member">
+                            <p>Felopater Nader</p>
+                        </div>
+                        <div class="team-member">
+                            <p>Febianos Waleed</p>
+                        </div>
+                        <div class="team-member">
+                            <p>Rogeh Remon</p>
+                        </div>
+                        <div class="team-member">
+                            <p>Ahmed Arafa</p>
+                        </div>
+                        <div class="team-member">
+                            <p>Kerollos Fady</p>
+                        </div>
+                        <div class="team-member">
+                            <p>Kerollos Fawzey</p>
+                        </div>
+                        <div class="team-member">
+                            <p>Ali Tamer</p>
+                        </div>
+                        <div class="team-member">
+                            <p>Beshoy El-kess</p>
+                        </div>
+                        <div class="team-member">
+                            <p>Tarek Mahmoud</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <p class="school-name">مدرسة دقادوس الرسمية للغات</p>
+            </div>
+        </div>
+    </footer>
+    
+    <div class="back-to-top" onclick="scrollToTop()">↑</div>
+
+    <script>
+        // Navigation tabs functionality
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs and sections
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding section
+                this.classList.add('active');
+                const targetId = this.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+        
+        // Quiz functionality for each topic
+        function checkCellType() {
+            const answer = document.getElementById('quiz-cell-type').value.toLowerCase().trim();
+            const result = document.getElementById('quiz-result-cell-type');
+            
+            if (answer === 'prokaryotic') {
+                result.textContent = 'Correct! Prokaryotic cells lack a true nucleus.';
+                result.style.color = 'green';
+            } else {
+                result.textContent = 'Incorrect. The correct answer is "prokaryotic".';
+                result.style.color = 'red';
+            }
+        }
+        
+        function checkKingdom() {
+            const answer = document.getElementById('quiz-kingdom').value.toLowerCase().trim();
+            const result = document.getElementById('quiz-result-kingdom');
+            
+            if (answer === 'fungi') {
+                result.textContent = 'Correct! Fungi have cell walls made of chitin.';
+                result.style.color = 'green';
+            } else {
+                result.textContent = 'Incorrect. The correct answer is "fungi".';
+                result.style.color = 'red';
+            }
+        }
+        
+        function checkOrganelle() {
+            const answer = document.getElementById('quiz-organelle').value.toLowerCase().trim();
+            const result = document.getElementById('quiz-result-organelle');
+            
+            if (answer === 'mitochondria') {
+                result.textContent = 'Correct! Mitochondria produce energy for the cell.';
+                result.style.color = 'green';
+            } else {
+                result.textContent = 'Incorrect. The correct answer is "mitochondria".';
+                result.style.color = 'red';
+            }
+        }
+        
+        function checkExperiment() {
+            const answer = document.getElementById('quiz-experiment').value.toLowerCase().trim();
+            const result = document.getElementById('quiz-result-experiment');
+            
+            if (answer === 'plant cells') {
+                result.textContent = 'Correct! Onion cells are plant cells.';
+                result.style.color = 'green';
+            } else {
+                result.textContent = 'Incorrect. The correct answer is "plant cells".';
+                result.style.color = 'red';
+            }
+        }
+        
+        // Back to top functionality
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // Show/hide back to top button based on scroll position
+        window.addEventListener('scroll', function() {
+            const backToTopButton = document.querySelector('.back-to-top');
+            if (window.scrollY > 300) {
+                backToTopButton.style.display = 'flex';
+            } else {
+                backToTopButton.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
